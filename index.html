@@ -1,108 +1,203 @@
 <!doctype html>
 <html lang="en">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Kiama, software developer</title>
-<meta name="claude:search" content="Portfolio home page for Patrick Kiama, a software developer in Nairobi. Visitors scroll through client websites shown as browser previews, then a blue lab section of other projects and contact links. White and blue with a geometric K mark.">
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light;--bg:#fff;--mist:#f3f5fb;--ink:#0a1433;--muted:#525d7e;--blue:#1746d1;--shadow:drop-shadow(0 24px 30px rgb(16 40 120/.18)) drop-shadow(0 3px 8px rgb(16 40 120/.12));--ease:cubic-bezier(.2,.8,.2,1);--fast:.25s;--slow:.8s;--gap:clamp(5rem,11vw,10rem);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
-body{background:var(--bg);color:var(--ink);font:400 1.0625rem/1.55 "Schibsted Grotesk",system-ui,sans-serif}
-main{overflow-x:clip}
-a{color:inherit;text-decoration:none}a:focus-visible{outline:3px solid var(--blue);outline-offset:6px}
-img{display:block;width:100%;height:auto}
-h1,h2,h3{line-height:1.02;letter-spacing:-.04em;text-wrap:balance}
-nav{display:flex;justify-content:space-between;align-items:center;max-width:76rem;margin:auto;padding:1.25rem 1.5rem}
-.brand{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.3rem;letter-spacing:-.03em}
-.k{width:2rem;height:2rem;fill:var(--ink)}.k .k2{fill:var(--blue)}
-nav div{display:flex;gap:1.75rem;font-weight:500;color:var(--muted)}
-nav div a{position:relative}
-nav div a::before,.work h2::before,.work h3::before{content:"";width:.45em;height:.7em;background:var(--blue);clip-path:polygon(55% 0,100% 0,45% 100%,0 100%);opacity:0;transition:var(--fast) var(--ease)}
-nav div a::before{position:absolute;left:-.75rem;top:.45em}
-nav div a:hover,nav div a:focus-visible{color:var(--ink)}nav div a:hover::before,nav div a:focus-visible::before{opacity:1}
-.hero{text-align:center;padding-top:8vh}
-h1{font-size:clamp(3rem,9vw,7.5rem);font-weight:800;padding:0 1rem}
-h1 span{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .04em .12em}h1 b{display:inline-block;font-weight:inherit}
-.hero p{color:var(--muted);font-size:1.2rem;max-width:36rem;margin:1rem auto 0;padding:0 1rem}
-.stage{--t:1;--mx:0;--my:0;position:relative;height:clamp(15rem,46vw,36rem);max-width:76rem;margin:4.5rem auto 0;perspective:1600px}
-.pos{position:absolute;left:50%;top:0;width:min(58%,40rem);will-change:transform}
-.a{z-index:2;transform:translateX(-50%) rotateX(calc((1 - var(--t))*16deg + var(--my)*-3deg)) rotateY(calc(var(--mx)*4deg))}
-.b{transform:translate(calc(-50% - 30% - var(--t)*36%),17%) rotateY(calc((1 - var(--t))*20deg + 6deg + var(--mx)*3deg)) scale(.8)}
-.c{transform:translate(calc(-50% + 30% + var(--t)*36%),17%) rotateY(calc((1 - var(--t))*-20deg - 6deg + var(--mx)*3deg)) scale(.8)}
-.shot{filter:var(--shadow)}
-.frame{background:var(--mist);clip-path:polygon(0 0,calc(100% - 22px) 0,100% 29px,100% 100%,0 100%)}
-.bar{display:flex;gap:6px;padding:9px 12px;border-bottom:1px solid rgb(10 20 51/.08)}.bar i{width:8px;height:8px;border-radius:50%;background:rgb(10 20 51/.18)}
-#work{display:grid;grid-template-columns:repeat(12,1fr);column-gap:2rem;row-gap:var(--gap);max-width:76rem;margin:var(--gap) auto;padding:0 1.5rem;align-items:start}
-.full{grid-column:1/-1}.wide{grid-column:span 7}.narrow{grid-column:span 5}
-.wide+.narrow{margin-top:6rem}.narrow+.wide{margin-top:8rem}
-.work a{display:block}
-.work h2,.work h3{display:flex;align-items:center;gap:.5rem;margin-top:1.25rem;font-size:clamp(1.25rem,2.4vw,2rem)}
-.work h2::before,.work h3::before{margin-right:-.95em;transform:translateX(-.5rem)}
-.work a:hover h2::before,.work a:focus-visible h2::before,.work a:hover h3::before{opacity:1;margin-right:0;transform:none}
-.work .shot{transition:transform .5s var(--ease)}.work a:hover .shot{transform:translateY(-8px)}
-.work img{transition:transform var(--slow) var(--ease)}.work a:hover img{transform:scale(1.025)}
-.work .frame img{transform-origin:top}
-.lab{background:var(--blue);color:#fff;padding:11rem 1.5rem 8rem;text-align:center;clip-path:polygon(0 0,28% 0,calc(28% + 3.08rem) 4rem,100% 4rem,100% 100%,0 100%)}
-.lab>h2{font-size:clamp(2.5rem,6vw,5rem)}
-.lab ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:4rem 3rem;max-width:66rem;margin:4rem auto 0}
-.lab li svg{width:100%;max-width:15rem;margin-bottom:1.5rem;color:#fff;fill:none;stroke:currentColor;stroke-width:3}.lab li svg rect{stroke:none;fill:currentColor}
-.lab h3{font-size:1.6rem;margin-bottom:.5rem}.lab p{color:#dbe4ff}
-.practice{max-width:44rem;margin:7rem auto 0;text-align:left}.practice .frame{color:var(--ink)}
-.w{animation:ping 2.4s var(--ease) 3}.w:nth-child(2){animation-delay:.2s}.w:nth-child(3){animation-delay:.4s}
-.link{stroke-dasharray:140;animation:draw 1.6s var(--ease) both}.node{fill:var(--blue)}.n1{animation:fill .4s .7s both}.n2{animation:fill .4s 1.3s both}.n0{fill:#fff}
-.beam{animation:beam 2.6s ease-in-out 3 alternate}
-li:hover .w,li:hover .beam{animation-iteration-count:infinite}
-footer{text-align:center;padding:var(--gap) 1rem 3rem}
-footer .k{width:4.5rem;height:4.5rem}
-footer h2{font-size:clamp(2.5rem,7vw,5.5rem);margin-top:1.5rem}
-.mail{display:inline-block;margin:1.5rem 0 2rem;color:var(--blue);font-weight:700;font-size:clamp(1.3rem,4vw,2.5rem);overflow-wrap:anywhere}
-.links{display:flex;justify-content:center;gap:2rem;font-weight:500}
-.hero .k{width:4rem;height:4rem;margin-bottom:1.5rem}
-.hero .k1{animation:k1 .5s var(--ease) both}.hero .k2{animation:k2 .5s .12s var(--ease) both}.hero .k3{animation:k3 .5s .2s var(--ease) both}
-h1 b{animation:rise .6s var(--ease) both}h1 span:nth-child(1) b{animation-delay:.2s}h1 span:nth-child(2) b{animation-delay:.3s}h1 span:nth-child(3) b{animation-delay:.4s}
-.a .shot{animation:cut .7s .45s var(--ease) both}.b .shot{animation:fromR .6s .8s var(--ease) both}.c .shot{animation:fromL .6s .8s var(--ease) both}
-.js .work .reveal .frame img{clip-path:polygon(-24% 0,-24% 0,0 50%,-24% 100%,-24% 100%);transition:clip-path .9s var(--ease),transform var(--slow) var(--ease)}
-.js .work .reveal.in .frame img{clip-path:polygon(0 0,100% 0,124% 50%,100% 100%,0 100%)}
-.js .lab li:not(.in) *{animation-play-state:paused!important}
-@keyframes k1{from{transform:translateY(-12px);opacity:0}}@keyframes k2{from{transform:translate(9px,-12px);opacity:0}}@keyframes k3{from{transform:translate(9px,12px);opacity:0}}
-@keyframes rise{from{transform:translateY(110%)}}
-@keyframes cut{from{clip-path:polygon(-40% -20%,-40% -20%,-10% 50%,-40% 120%,-40% 120%)}to{clip-path:polygon(-40% -20%,140% -20%,170% 50%,140% 120%,-40% 120%)}}
-@keyframes fromR{from{transform:translateX(38%);opacity:0}}@keyframes fromL{from{transform:translateX(-38%);opacity:0}}
-@keyframes ping{0%,100%{opacity:.25}40%{opacity:1}}@keyframes draw{from{stroke-dashoffset:140}}@keyframes fill{to{fill:#fff}}@keyframes beam{to{transform:translateY(82px)}}
-@media(max-width:760px){.wide,.narrow{grid-column:1/-1}.wide+.narrow,.narrow+.wide{margin-top:0}.narrow{padding-left:2.5rem}.wide{padding-right:1rem}#work{padding:0 1rem}
-.stage{height:92vw;margin-top:3rem}.pos{width:82%}.a{top:18%}.b{top:0;transform:translate(-58%,0) scale(.82) rotate(-4deg)}.c{top:46%;transform:translate(-40%,0) scale(.82) rotate(4deg)}.c{z-index:3}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}.js .work .reveal .frame img{clip-path:none}.n1,.n2{fill:#fff}}
-</style>
-<script>
-document.documentElement.classList.add('js');
-addEventListener('DOMContentLoaded',()=>{
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});
-document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
-const s=document.querySelector('.stage');
-if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-let q=0,mx=0,my=0;
-const draw=()=>{q=0;const r=s.getBoundingClientRect(),h=innerHeight;if(r.bottom<0)return;
-s.style.setProperty('--t',Math.min(1,Math.max(0,scrollY/(h*.55))).toFixed(3));s.style.setProperty('--mx',mx);s.style.setProperty('--my',my)};
-const ask=()=>{q||(q=requestAnimationFrame(draw))};
-addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);
-if(matchMedia('(pointer:fine)').matches)s.addEventListener('pointermove',e=>{const r=s.getBoundingClientRect();mx=((e.clientX-r.left)/r.width-.5).toFixed(2);my=((e.clientY-r.top)/r.height-.5).toFixed(2);ask()});
-s.addEventListener('pointerleave',()=>{mx=my=0;ask()});draw()});
-</script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Kiama, software developer</title>
+    <meta name="claude:search"
+        content="Portfolio home page for Patrick Kiama, a software developer in Nairobi. Visitors scroll through client websites shown as browser previews, then a blue lab section of other projects and contact links. White and blue with a geometric K mark.">
+    <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+
 </head>
+
 <body>
-<nav aria-label="Main"><a class="brand" href="#top"><svg class="k " viewBox="0 0 32 32" aria-hidden="true"><rect class="k1" x="4" y="3" width="7" height="26" rx="2"/><path class="k2" d="M13 16 22 3h8L20 16z"/><path class="k3" d="M13 16h7l10 13h-8z"/></svg>Kiama</a><div><a href="#work">Work</a><a href="#lab">Lab</a><a href="#contact">Contact</a></div></nav>
-<main id="top">
-<header class="hero"><svg class="k " viewBox="0 0 32 32" aria-hidden="true"><rect class="k1" x="4" y="3" width="7" height="26" rx="2"/><path class="k2" d="M13 16 22 3h8L20 16z"/><path class="k3" d="M13 16h7l10 13h-8z"/></svg>
-<h1><span><b>Built.</b></span> <span><b>Shipped.</b></span> <span><b>In use.</b></span></h1>
-<p>Patrick Kiama, software developer in Nairobi.</p>
-<div class="stage" aria-hidden="true"><div class="pos b"><div class="shot"><div class="frame"><div class="bar"><i></i><i></i><i></i></div><img src="assets/noventra-1280.webp" srcset="assets/noventra-640.webp 640w, assets/noventra-1280.webp 1280w" sizes="(max-width:760px) 78vw, 620px" width="1280" height="800" alt=""></div></div></div><div class="pos c"><div class="shot"><div class="frame"><div class="bar"><i></i><i></i><i></i></div><img src="assets/kanyonyo-1280.webp" srcset="assets/kanyonyo-640.webp 640w, assets/kanyonyo-1280.webp 1280w" sizes="(max-width:760px) 78vw, 620px" width="1280" height="800" alt=""></div></div></div><div class="pos a"><div class="shot"><div class="frame"><div class="bar"><i></i><i></i><i></i></div><img src="assets/luxersuites-1280.webp" srcset="assets/luxersuites-640.webp 640w, assets/luxersuites-1280.webp 1280w" sizes="(max-width:760px) 78vw, 620px" width="1280" height="800" alt=""></div></div></div></div>
-</header>
-<section id="work" aria-label="Work"><article class="work full"><a href="https://luxersuites.com/" target="_blank" rel="noopener"><div class="shot reveal"><div class="frame"><div class="bar"><i></i><i></i><i></i></div><img src="assets/luxersuites-1280.webp" srcset="assets/luxersuites-640.webp 640w, assets/luxersuites-1280.webp 1280w" sizes="(max-width:760px) 94vw, 960px" width="1280" height="800" alt="LuxerSuites home page" loading=lazy></div></div><h2>LuxerSuites</h2></a></article><article class="work wide"><a href="https://noventraadvisoryglobal.com/" target="_blank" rel="noopener"><div class="shot reveal"><div class="frame"><div class="bar"><i></i><i></i><i></i></div><img src="assets/noventra-1280.webp" srcset="assets/noventra-640.webp 640w, assets/noventra-1280.webp 1280w" sizes="(max-width:760px) 94vw, 960px" width="1280" height="800" alt="Noventra Advisory home page" loading=lazy></div></div><h2>Noventra Advisory</h2></a></article><article class="work narrow"><a href="https://kanyonyo-cpa.netlify.app/" target="_blank" rel="noopener"><div class="shot reveal"><div class="frame"><div class="bar"><i></i><i></i><i></i></div><img src="assets/kanyonyo-1280.webp" srcset="assets/kanyonyo-640.webp 640w, assets/kanyonyo-1280.webp 1280w" sizes="(max-width:760px) 94vw, 960px" width="1280" height="800" alt="Kanyonyo &amp; Associates CPA home page" loading=lazy></div></div><h2>Kanyonyo &amp; Associates CPA</h2></a></article><article class="work full"><a href="https://hemego.netlify.app/" target="_blank" rel="noopener"><div class="shot reveal"><div class="frame"><div class="bar"><i></i><i></i><i></i></div><img src="assets/hemego-1280.webp" srcset="assets/hemego-640.webp 640w, assets/hemego-1280.webp 1280w" sizes="(max-width:760px) 94vw, 960px" width="1280" height="800" alt="Hemego Techprise home page" loading=lazy></div></div><h2>Hemego Techprise</h2></a></article><article class="work narrow"><a href="https://dynamic-route-ventures.netlify.app/" target="_blank" rel="noopener"><div class="shot reveal"><div class="frame"><div class="bar"><i></i><i></i><i></i></div><img src="assets/drv-1280.webp" srcset="assets/drv-640.webp 640w, assets/drv-1280.webp 1280w" sizes="(max-width:760px) 94vw, 960px" width="1280" height="800" alt="Dynamic Route Ventures home page" loading=lazy></div></div><h2>Dynamic Route Ventures</h2></a></article><article class="work wide"><a href="https://www.apsis.co.ke/" target="_blank" rel="noopener"><div class="shot reveal"><div class="frame"><div class="bar"><i></i><i></i><i></i></div><img src="assets/apsis-1280.webp" srcset="assets/apsis-640.webp 640w, assets/apsis-1280.webp 1280w" sizes="(max-width:760px) 94vw, 960px" width="1280" height="800" alt="APSIS Business Consulting home page" loading=lazy></div></div><h2>APSIS Business Consulting</h2></a></article><article class="work full"><a href="https://streetwise-nrb.netlify.app/" target="_blank" rel="noopener"><div class="shot reveal"><div class="frame"><div class="bar"><i></i><i></i><i></i></div><img src="assets/streetwise-1280.webp" srcset="assets/streetwise-640.webp 640w, assets/streetwise-1280.webp 1280w" sizes="(max-width:760px) 94vw, 960px" width="1280" height="800" alt="Nairobi Streetwise home page" loading=lazy></div></div><h2>Nairobi Streetwise</h2></a></article></section>
-<section class="lab" id="lab"><h2>The lab</h2><ul><li class="reveal"><svg viewBox="0 0 200 90" aria-hidden="true"><path class="w" d="M70 20q30 18 60 0"/><path class="w" d="M55 34q45 28 90 0"/><path class="w" d="M40 48q60 38 120 0"/><rect x="88" y="4" width="24" height="10" fill="currentColor"/></svg><h3>SWCMAS</h3><p>Sensor-driven waste management</p></li><li class="reveal"><svg viewBox="0 0 200 90" aria-hidden="true"><path class="link" d="M30 45H170"/><path class="node n0" d="M14 31h20l10 14-10 14h-20z"/><path class="node n1" d="M84 31h20l10 14-10 14h-20z"/><path class="node n2" d="M154 31h20l10 14-10 14h-20z"/></svg><h3>Meraki AutoChain</h3><p>Vehicle records on Polygon</p></li><li class="reveal"><svg viewBox="0 0 200 90" aria-hidden="true"><rect x="40" y="14" width="80" height="6" fill="currentColor" opacity=".35"/><rect x="52" y="30" width="108" height="6" fill="currentColor" opacity=".35"/><rect x="52" y="46" width="66" height="6" fill="currentColor" opacity=".35"/><rect x="64" y="62" width="90" height="6" fill="currentColor" opacity=".35"/><rect x="40" y="78" width="48" height="6" fill="currentColor" opacity=".35"/><path class="beam" d="M28 4H172"/></svg><h3>VibeShield</h3><p>Security scanning for web apps</p></li></ul><div class="practice"><article class="work "><a href="https://deck-media.netlify.app/" target="_blank" rel="noopener"><div class="shot reveal"><div class="frame"><div class="bar"><i></i><i></i><i></i></div><img src="assets/deck-media-1280.webp" srcset="assets/deck-media-640.webp 640w, assets/deck-media-1280.webp 1280w" sizes="(max-width:760px) 94vw, 960px" width="1280" height="800" alt="Deck Media, a practice build home page" loading=lazy></div></div><h3>Deck Media, a practice build</h3></a></article></div></section>
-</main>
-<footer id="contact"><svg class="k " viewBox="0 0 32 32" aria-hidden="true"><rect class="k1" x="4" y="3" width="7" height="26" rx="2"/><path class="k2" d="M13 16 22 3h8L20 16z"/><path class="k3" d="M13 16h7l10 13h-8z"/></svg><h2>Let’s talk.</h2><a class="mail" href="mailto:patokiama2000@gmail.com">patokiama2000@gmail.com</a><div class="links"><a href="https://github.com/Kiamapatrick" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/patrick-kiama-ba91103b9/" target="_blank" rel="noopener">LinkedIn</a></div></footer>
+    <nav aria-label="Main"><a class="brand" href="#top"><svg class="k " viewBox="0 0 32 32" aria-hidden="true">
+                <rect class="k1" x="4" y="3" width="7" height="26" rx="2" />
+                <path class="k2" d="M13 16 22 3h8L20 16z" />
+                <path class="k3" d="M13 16h7l10 13h-8z" />
+            </svg>Kiama</a>
+        <div><a href="#work">Work</a><a href="#lab">Lab</a><a href="#contact">Contact</a></div>
+    </nav>
+    <main id="top">
+        <header class="hero"><svg class="k " viewBox="0 0 32 32" aria-hidden="true">
+                <rect class="k1" x="4" y="3" width="7" height="26" rx="2" />
+                <path class="k2" d="M13 16 22 3h8L20 16z" />
+                <path class="k3" d="M13 16h7l10 13h-8z" />
+            </svg>
+            <h1><span><b>Built.</b></span> <span><b>Shipped.</b></span> <span><b>In use.</b></span></h1>
+            <p>Patrick Kiama, software developer in Nairobi.</p>
+            <div class="stage" aria-hidden="true">
+                <div class="pos b">
+                    <div class="shot">
+                        <div class="frame">
+                            <div class="bar"><i></i><i></i><i></i></div><img src="assets/noventra-1280.webp"
+                                srcset="assets/noventra-640.webp 640w, assets/noventra-1280.webp 1280w"
+                                sizes="(max-width:760px) 78vw, 620px" width="1280" height="800" alt="">
+                        </div>
+                    </div>
+                </div>
+                <div class="pos c">
+                    <div class="shot">
+                        <div class="frame">
+                            <div class="bar"><i></i><i></i><i></i></div><img src="assets/kanyonyo-1280.webp"
+                                srcset="assets/kanyonyo-640.webp 640w, assets/kanyonyo-1280.webp 1280w"
+                                sizes="(max-width:760px) 78vw, 620px" width="1280" height="800" alt="">
+                        </div>
+                    </div>
+                </div>
+                <div class="pos a">
+                    <div class="shot">
+                        <div class="frame">
+                            <div class="bar"><i></i><i></i><i></i></div><img src="assets/luxersuites-1280.webp"
+                                srcset="assets/luxersuites-640.webp 640w, assets/luxersuites-1280.webp 1280w"
+                                sizes="(max-width:760px) 78vw, 620px" width="1280" height="800" alt="">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <section id="work" aria-label="Work">
+            <article class="work full"><a href="https://luxersuites.com/" target="_blank" rel="noopener">
+                    <div class="shot reveal">
+                        <div class="frame">
+                            <div class="bar"><i></i><i></i><i></i></div><img src="assets/luxersuites-1280.webp"
+                                srcset="assets/luxersuites-640.webp 640w, assets/luxersuites-1280.webp 1280w"
+                                sizes="(max-width:760px) 94vw, 960px" width="1280" height="800"
+                                alt="LuxerSuites home page" loading=lazy>
+                        </div>
+                    </div>
+                    <h2>LuxerSuites</h2>
+                </a></article>
+            <article class="work wide"><a href="https://noventraadvisoryglobal.com/" target="_blank" rel="noopener">
+                    <div class="shot reveal">
+                        <div class="frame">
+                            <div class="bar"><i></i><i></i><i></i></div><img src="assets/noventra-1280.webp"
+                                srcset="assets/noventra-640.webp 640w, assets/noventra-1280.webp 1280w"
+                                sizes="(max-width:760px) 94vw, 960px" width="1280" height="800"
+                                alt="Noventra Advisory home page" loading=lazy>
+                        </div>
+                    </div>
+                    <h2>Noventra Advisory</h2>
+                </a></article>
+            <article class="work narrow"><a href="https://kanyonyo-cpa.netlify.app/" target="_blank" rel="noopener">
+                    <div class="shot reveal">
+                        <div class="frame">
+                            <div class="bar"><i></i><i></i><i></i></div><img src="assets/kanyonyo-1280.webp"
+                                srcset="assets/kanyonyo-640.webp 640w, assets/kanyonyo-1280.webp 1280w"
+                                sizes="(max-width:760px) 94vw, 960px" width="1280" height="800"
+                                alt="Kanyonyo &amp; Associates CPA home page" loading=lazy>
+                        </div>
+                    </div>
+                    <h2>Kanyonyo &amp; Associates CPA</h2>
+                </a></article>
+            <article class="work full"><a href="https://hemego.netlify.app/" target="_blank" rel="noopener">
+                    <div class="shot reveal">
+                        <div class="frame">
+                            <div class="bar"><i></i><i></i><i></i></div><img src="assets/hemego-1280.webp"
+                                srcset="assets/hemego-640.webp 640w, assets/hemego-1280.webp 1280w"
+                                sizes="(max-width:760px) 94vw, 960px" width="1280" height="800"
+                                alt="Hemego Techprise home page" loading=lazy>
+                        </div>
+                    </div>
+                    <h2>Hemego Techprise</h2>
+                </a></article>
+            <article class="work narrow"><a href="https://dynamic-route-ventures.netlify.app/" target="_blank"
+                    rel="noopener">
+                    <div class="shot reveal">
+                        <div class="frame">
+                            <div class="bar"><i></i><i></i><i></i></div><img src="assets/drv-1280.webp"
+                                srcset="assets/drv-640.webp 640w, assets/drv-1280.webp 1280w"
+                                sizes="(max-width:760px) 94vw, 960px" width="1280" height="800"
+                                alt="Dynamic Route Ventures home page" loading=lazy>
+                        </div>
+                    </div>
+                    <h2>Dynamic Route Ventures</h2>
+                </a></article>
+            <article class="work wide"><a href="https://www.apsis.co.ke/" target="_blank" rel="noopener">
+                    <div class="shot reveal">
+                        <div class="frame">
+                            <div class="bar"><i></i><i></i><i></i></div><img src="assets/apsis-1280.webp"
+                                srcset="assets/apsis-640.webp 640w, assets/apsis-1280.webp 1280w"
+                                sizes="(max-width:760px) 94vw, 960px" width="1280" height="800"
+                                alt="APSIS Business Consulting home page" loading=lazy>
+                        </div>
+                    </div>
+                    <h2>APSIS Business Consulting</h2>
+                </a></article>
+            <article class="work full"><a href="https://streetwise-nrb.netlify.app/" target="_blank" rel="noopener">
+                    <div class="shot reveal">
+                        <div class="frame">
+                            <div class="bar"><i></i><i></i><i></i></div><img src="assets/streetwise-1280.webp"
+                                srcset="assets/streetwise-640.webp 640w, assets/streetwise-1280.webp 1280w"
+                                sizes="(max-width:760px) 94vw, 960px" width="1280" height="800"
+                                alt="Nairobi Streetwise home page" loading=lazy>
+                        </div>
+                    </div>
+                    <h2>Nairobi Streetwise</h2>
+                </a></article>
+        </section>
+        <section class="lab" id="lab">
+            <h2>The lab</h2>
+            <ul>
+                <li class="reveal"><svg viewBox="0 0 200 90" aria-hidden="true">
+                        <path class="w" d="M70 20q30 18 60 0" />
+                        <path class="w" d="M55 34q45 28 90 0" />
+                        <path class="w" d="M40 48q60 38 120 0" />
+                        <rect x="88" y="4" width="24" height="10" fill="currentColor" />
+                    </svg>
+                    <h3>SWCMAS</h3>
+                    <p>Sensor-driven waste management</p>
+                </li>
+                <li class="reveal"><svg viewBox="0 0 200 90" aria-hidden="true">
+                        <path class="link" d="M30 45H170" />
+                        <path class="node n0" d="M14 31h20l10 14-10 14h-20z" />
+                        <path class="node n1" d="M84 31h20l10 14-10 14h-20z" />
+                        <path class="node n2" d="M154 31h20l10 14-10 14h-20z" />
+                    </svg>
+                    <h3>Meraki AutoChain</h3>
+                    <p>Vehicle records on Polygon</p>
+                </li>
+                <li class="reveal"><svg viewBox="0 0 200 90" aria-hidden="true">
+                        <rect x="40" y="14" width="80" height="6" fill="currentColor" opacity=".35" />
+                        <rect x="52" y="30" width="108" height="6" fill="currentColor" opacity=".35" />
+                        <rect x="52" y="46" width="66" height="6" fill="currentColor" opacity=".35" />
+                        <rect x="64" y="62" width="90" height="6" fill="currentColor" opacity=".35" />
+                        <rect x="40" y="78" width="48" height="6" fill="currentColor" opacity=".35" />
+                        <path class="beam" d="M28 4H172" />
+                    </svg>
+                    <h3>VibeShield</h3>
+                    <p>Security scanning for web apps</p>
+                </li>
+            </ul>
+            <div class="practice">
+                <article class="work "><a href="https://deck-media.netlify.app/" target="_blank" rel="noopener">
+                        <div class="shot reveal">
+                            <div class="frame">
+                                <div class="bar"><i></i><i></i><i></i></div><img src="assets/deck-media-1280.webp"
+                                    srcset="assets/deck-media-640.webp 640w, assets/deck-media-1280.webp 1280w"
+                                    sizes="(max-width:760px) 94vw, 960px" width="1280" height="800"
+                                    alt="Deck Media, a practice build home page" loading=lazy>
+                            </div>
+                        </div>
+                        <h3>Deck Media, a practice build</h3>
+                    </a></article>
+            </div>
+        </section>
+    </main>
+    <footer id="contact"><svg class="k " viewBox="0 0 32 32" aria-hidden="true">
+            <rect class="k1" x="4" y="3" width="7" height="26" rx="2" />
+            <path class="k2" d="M13 16 22 3h8L20 16z" />
+            <path class="k3" d="M13 16h7l10 13h-8z" />
+        </svg>
+        <h2>Let’s talk.</h2><a class="mail" href="mailto:patokiama2000@gmail.com">patokiama2000@gmail.com</a>
+        <div class="links"><a href="https://github.com/Kiamapatrick" target="_blank" rel="noopener">GitHub</a><a
+                href="https://www.linkedin.com/in/patrick-kiama-ba91103b9/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+    </footer>
+    <script src="assets/js/script.js"></script>
 </body>
+
 </html>
