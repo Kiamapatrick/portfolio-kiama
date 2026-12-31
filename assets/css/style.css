@@ -659,3 +659,48 @@ h1 span:nth-child(3) b {
 .js .stage:not(.in) .shot {
     animation-play-state: paused
 }
+
+/* hero and credentials */
+.hero { --kw: 10rem; padding-top: 5vh }
+.hero p { margin-top: .6rem; font-size: clamp(.98rem, 2.6vw, 1.2rem) }
+.hero .who { font-size: .85rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; margin-top: 0 }
+.hero .role { color: var(--blue); font-weight: 700; margin-top: .25rem }
+.hero h1 { font-size: clamp(2.5rem, min(7vw, 9vh), 5.5rem); max-width: 64rem; margin: 1rem auto 0 }
+.hero .school { font-size: 1rem }
+.hero .k.big { display: block; width: var(--kw); height: var(--kw); margin: 2rem auto 0 }
+
+.creds { --kw: 10rem; --p: 1; padding: 0 1.25rem }
+.creds ol, .creds ul { list-style: none }
+.creds strong { display: block; line-height: 1.25 }
+.creds span { display: block; color: var(--muted); font-size: .9rem }
+.slot { display: block; background: var(--mist); clip-path: polygon(0 0, 72% 0, 100% 28%, 100% 100%, 0 100%) }
+
+.ribbon { position: relative; max-width: 30rem; margin: calc(var(--kw) * -3 / 32) auto 0; padding: 2.5rem 0 1rem }
+.ribbon::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(50% + var(--kw) * .1875); width: calc(var(--kw) * .25); background: var(--blue); opacity: .12; transform: scaleY(var(--p)); transform-origin: top }
+.ribbon li { position: relative; left: calc(var(--kw) * .3125); display: flex; flex-direction: column-reverse; justify-content: center; align-items: center; gap: .6rem; min-height: 12rem; text-align: center }
+.ribbon img, .ribbon .slot { width: 7rem; height: 7rem; flex: none; object-fit: contain }
+.ribbon li > div { max-width: 15rem }
+
+.creds h2 { text-align: center; font-size: clamp(2rem, 5vw, 3.5rem); margin: var(--gap) auto 3rem }
+.group { max-width: 66rem; margin: 0 auto 3.5rem }
+.group h3 { font-size: 1.35rem; color: var(--blue); margin-bottom: 1.25rem }
+.group ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 1.25rem 2.5rem }
+.group li { display: flex; gap: .9rem; align-items: center }
+.group img, .group .slot { width: 3rem; height: 3rem; flex: none; object-fit: contain }
+.creds .k.end { display: block; margin: 0 auto }
+
+.js .creds .reveal { transition: opacity .5s var(--ease), translate .5s var(--ease) }
+.js .creds .reveal:not(.in) { opacity: 0; translate: 0 1.25rem }
+
+@media(min-width:1100px) {
+    .hero, .creds { --kw: min(14rem, 26vh) }
+    .ribbon { max-width: none; margin-left: -1.25rem; margin-right: -1.25rem; padding: 0 }
+    .ribbon::before { opacity: .18; transform: skewX(36.2deg) scaleY(var(--p)); transform-origin: top left }
+    .ribbon li { left: 0; min-height: 0; gap: 1rem; flex-direction: row; justify-content: flex-start; width: 25rem; height: 9.5rem; margin-left: calc(50% - 17.575rem + var(--kw) * .3125 + var(--i) * 6.93rem); text-align: right }
+    .ribbon li > div { width: 17rem; max-width: none }
+    .ribbon img, .ribbon .slot { width: 8rem; height: 8rem }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .js .creds .reveal:not(.in) { opacity: 1; translate: none }
+}
