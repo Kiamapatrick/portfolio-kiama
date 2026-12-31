@@ -3,12 +3,20 @@ document.documentElement.classList.add('js');
 addEventListener('DOMContentLoaded', () => {
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { threshold: .2 });
     document.querySelectorAll('.reveal').forEach(e => io.observe(e));
+    // second copy of the logos makes the loop seamless
+    const belt = document.querySelector('.belt ul');
+    [...belt.children].forEach(li => { const c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); belt.append(c) });
+    const mid = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('mid', e.isIntersecting)), { rootMargin: '-38% 0px -38% 0px' });
+    document.querySelectorAll('.work').forEach(e => mid.observe(e));
     const s = document.querySelector('.stage');
+    const touch = matchMedia('(pointer:coarse)').matches;
     if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
     let q = 0, mx = 0, my = 0;
     const draw = () => {
         q = 0; const r = s.getBoundingClientRect(), h = innerHeight; if (r.bottom < 0) return;
-        s.style.setProperty('--t', Math.min(1, Math.max(0, scrollY / (h * .55))).toFixed(3)); s.style.setProperty('--mx', mx); s.style.setProperty('--my', my)
+        const t = Math.min(1, Math.max(0, scrollY / (h * (touch ? .42 : .55))));
+        if (touch) mx = (Math.sin(scrollY / 160) * .5).toFixed(2); // scroll stands in for the mouse tilt
+        s.style.setProperty('--t', t.toFixed(3)); s.style.setProperty('--mx', mx); s.style.setProperty('--my', my)
     };
     const ask = () => { q || (q = requestAnimationFrame(draw)) };
     addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask);
