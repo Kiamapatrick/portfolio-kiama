@@ -14,7 +14,7 @@ addEventListener('DOMContentLoaded', () => {
     let q = 0, mx = 0, my = 0;
     const draw = () => {
         q = 0; const r = s.getBoundingClientRect(), h = innerHeight; if (r.bottom < 0) return;
-        const t = Math.min(1, Math.max(0, scrollY / (h * (touch ? .42 : .55))));
+        const t = Math.min(1, Math.max(0, (h * .75 - r.top) / (h * (touch ? .5 : .6))));
         if (touch) mx = (Math.sin(scrollY / 160) * .5).toFixed(2); // scroll stands in for the mouse tilt
         s.style.setProperty('--t', t.toFixed(3)); s.style.setProperty('--mx', mx); s.style.setProperty('--my', my)
     };

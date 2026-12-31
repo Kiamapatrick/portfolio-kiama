@@ -585,7 +585,7 @@ h1 span:nth-child(3) b {
 
     .stage {
         height: 112vw;
-        margin-top: 3rem
+        margin-top: 6rem
     }
 
     .pos {
@@ -654,4 +654,8 @@ h1 span:nth-child(3) b {
 
     .belt ul { width: auto; flex-wrap: wrap; justify-content: center }
     .belt li[aria-hidden=true] { display: none }
+}
+
+.js .stage:not(.in) .shot {
+    animation-play-state: paused
 }
