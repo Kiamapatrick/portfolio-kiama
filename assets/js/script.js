@@ -39,7 +39,6 @@ addEventListener('DOMContentLoaded', () => {
         const h = badges.offsetHeight,
             from = Math.max(0, Math.min(words.offsetHeight, area.clientHeight - h * .4)),
             to = Math.max(0, (area.clientHeight - h) * .3);
-        badges.style.setProperty('--g', grow);
         badges.style.transform = `translateY(${from + (to - from) * grow}px) scale(${.35 + .65 * grow})`;
     };
     addEventListener('scroll', move, { passive: true });
@@ -69,4 +68,46 @@ addEventListener('load', () => {
     };
     build();
     addEventListener('resize', build);
+});
+
+// institution badges: hover or tap to see that institution's certificates
+addEventListener('DOMContentLoaded', () => {
+    // read the courses from the belt before it makes copies, so there is one list to edit
+    const courses = [...document.querySelectorAll('.courses li')].map(li =>
+        [li.querySelector('b').textContent, li.querySelector('small').textContent]);
+    const panel = document.createElement('div');
+    panel.className = 'certs';
+    panel.hidden = true;
+    panel.setAttribute('role', 'dialog');
+    panel.innerHTML = '<header><h2 id="certs-title"></h2><button type="button">Close</button></header><ul></ul>';
+    panel.setAttribute('aria-labelledby', 'certs-title');
+    document.body.append(panel);
+    let current = null, pinned = false, timer;
+    const close = () => { clearTimeout(timer); panel.hidden = true; current = null; pinned = false };
+    const open = b => {
+        clearTimeout(timer);
+        current = b;
+        panel.querySelector('h2').textContent = b.querySelector('img').alt;
+        panel.querySelector('ul').replaceChildren(...courses.filter(c => c[1].includes(b.dataset.org)).map(c => {
+            const li = document.createElement('li');
+            li.textContent = c[0];
+            return li;
+        }));
+        panel.hidden = false;
+    };
+    const leave = () => { if (!pinned) timer = setTimeout(close, 400) };
+    document.querySelectorAll('.badges button').forEach(b => {
+        b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !pinned) open(b) });
+        b.addEventListener('pointerleave', leave);
+        b.addEventListener('click', () => {
+            if (pinned && current === b) return close();
+            open(b);
+            pinned = true;
+        });
+    });
+    panel.addEventListener('pointerenter', () => clearTimeout(timer));
+    panel.addEventListener('pointerleave', leave);
+    panel.querySelector('button').addEventListener('click', close);
+    addEventListener('keydown', e => { if (e.key === 'Escape') close() });
+    addEventListener('click', e => { if (!e.target.closest('.certs, .badges button')) close() });
 });

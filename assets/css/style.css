@@ -692,24 +692,17 @@ nav a { display: inline-flex; align-items: center; min-height: 44px }
     .stick, .words, .badges { position: static }
 }
 
-/* captioned badges */
-.badges { flex-wrap: wrap; align-items: flex-start; gap: 1rem 2.5rem }
-.badges figure { width: min(15rem, 20vw, 30vh) }
-.badges img, .badges .ph { width: 100%; aspect-ratio: 1; animation: float 6s ease-in-out infinite alternate }
-.badges figure:nth-child(2) > :first-child { animation-delay: -1.5s }
-.badges figure:nth-child(3) > :first-child { animation-delay: -3s }
-.badges figure:nth-child(4) > :first-child { animation-delay: -4.5s }
-.badges .ph { display: grid; place-items: center; background: var(--mist); color: var(--muted); border-radius: 1rem; font-size: .85rem }
-.badges figcaption { margin-top: 1.25rem; text-align: center; line-height: 1.25; opacity: var(--g, 1) }
-.badges figcaption b { display: block; font-size: .95rem }
-.badges figcaption span { display: block; color: var(--muted); font-size: .85rem }
-.credly { flex-basis: 100%; min-height: 44px; display: flex; justify-content: center; align-items: center; color: var(--blue); font-weight: 700; opacity: var(--g, 1) }
-@media (max-width: 600px) {
-    .badges { gap: .75rem 1.5rem }
-    .badges figure { width: 38vw; display: flex; flex-direction: column; align-items: center }
-    .badges img, .badges .ph { width: min(100%, 15vh) }
-    .badges figcaption { margin-top: .9rem }
-    .badges figcaption b { font-size: .78rem }
-    .badges figcaption span { font-size: .72rem }
-}
-@media (prefers-reduced-motion: reduce) { .badges .ph { animation: none } }
+/* institution badges and their certificates */
+.badges button { background: none; border: 0; padding: 0; cursor: pointer; font: inherit; border-radius: 1rem }
+.badges button:focus-visible { outline: 3px solid var(--blue); outline-offset: 6px }
+.badges img { display: block; width: min(19rem, 26vw, 36vh) }
+.badges button:nth-child(2) img { animation-delay: -2s }
+.badges button:nth-child(3) img { animation-delay: -4s }
+.certs { position: fixed; z-index: 20; left: 50%; bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); translate: -50% 0; width: min(44rem, calc(100vw - 2rem)); max-height: 38vh; overflow: auto; background: #fff; border-radius: 1.25rem; box-shadow: 0 20px 60px rgb(16 40 120 / .25); padding: 1.25rem 1.5rem }
+.certs[hidden] { display: none }
+.certs header { display: flex; justify-content: space-between; align-items: center; gap: 1rem }
+.certs h2 { font-size: 1.25rem }
+.certs header button { border: 0; background: var(--mist); color: var(--ink); font: 700 .9rem/1 inherit; min-height: 44px; padding: 0 1rem; border-radius: 2rem; cursor: pointer }
+.certs ul { list-style: none; columns: 2 15rem; column-gap: 2rem; margin-top: .75rem }
+.certs li { break-inside: avoid; padding: .35rem 0; line-height: 1.35 }
+@media (max-width: 600px) { .badges img { width: min(40vw, 20vh) } }
