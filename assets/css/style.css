@@ -730,3 +730,10 @@ nav a { display: inline-flex; align-items: center; min-height: 44px }
     .swap-name { position: absolute; bottom: 0; left: 0; right: 0; text-align: center; font-weight: 700; font-size: 1.15rem }
 }
 @media (prefers-reduced-motion: reduce) { .swap-card { transition: none } }
+
+/* Credly link, and no repeated sites on phones */
+.badges { flex-wrap: wrap; row-gap: 1rem }
+.credly { flex-basis: 100%; min-height: 44px; display: flex; justify-content: center; align-items: center; color: var(--blue); font-weight: 700 }
+@media (max-width: 760px) {
+    #work article:has(a[href="https://luxersuites.com/"], a[href="https://noventraadvisoryglobal.com/"], a[href="https://kanyonyo-cpa.netlify.app/"]) { display: none }
+}
