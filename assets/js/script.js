@@ -79,7 +79,7 @@ addEventListener('DOMContentLoaded', () => {
     panel.className = 'certs';
     panel.hidden = true;
     panel.setAttribute('role', 'dialog');
-    panel.innerHTML = '<header><h2 id="certs-title"></h2><button type="button">Close</button></header><ul></ul>';
+    panel.innerHTML = '<header><h2 id="certs-title"></h2><button type="button" aria-label="Close">×</button></header><ul></ul>';
     panel.setAttribute('aria-labelledby', 'certs-title');
     document.body.append(panel);
     let current = null, pinned = false, timer;
@@ -88,12 +88,18 @@ addEventListener('DOMContentLoaded', () => {
         clearTimeout(timer);
         current = b;
         panel.querySelector('h2').textContent = b.querySelector('img').alt;
-        panel.querySelector('ul').replaceChildren(...courses.filter(c => c[1].includes(b.dataset.org)).map(c => {
+        panel.querySelector('ul').replaceChildren(...courses.filter(c => c[1].includes(b.dataset.org)).map((c, i) => {
             const li = document.createElement('li');
             li.textContent = c[0];
+            li.style.setProperty('--i', i);
             return li;
         }));
         panel.hidden = false;
+        // sit over the badge, kept inside the screen
+        const r = b.getBoundingClientRect();
+        const clamp = (v, max) => Math.max(16, Math.min(v, max));
+        panel.style.left = clamp(r.left + r.width / 2 - panel.offsetWidth / 2, innerWidth - panel.offsetWidth - 16) + 'px';
+        panel.style.top = clamp(r.top + r.height * .25, innerHeight - panel.offsetHeight - 16) + 'px';
     };
     const leave = () => { if (!pinned) timer = setTimeout(close, 400) };
     document.querySelectorAll('.badges button').forEach(b => {
@@ -107,6 +113,12 @@ addEventListener('DOMContentLoaded', () => {
     });
     panel.addEventListener('pointerenter', () => clearTimeout(timer));
     panel.addEventListener('pointerleave', leave);
+    panel.addEventListener('pointermove', e => {
+        const r = panel.getBoundingClientRect();
+        panel.style.setProperty('--x', e.clientX - r.left + 'px');
+        panel.style.setProperty('--y', e.clientY - r.top + 'px');
+    });
+    addEventListener('scroll', close, { passive: true });
     panel.querySelector('button').addEventListener('click', close);
     addEventListener('keydown', e => { if (e.key === 'Escape') close() });
     addEventListener('click', e => { if (!e.target.closest('.certs, .badges button')) close() });
