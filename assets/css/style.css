@@ -716,3 +716,17 @@ nav a { display: inline-flex; align-items: center; min-height: 44px }
 @keyframes certs-in { from { opacity: 0; scale: .92 } }
 @keyframes certs-item { from { opacity: 0; translate: 0 8px } }
 @media (prefers-reduced-motion: reduce) { .certs, .certs li { animation: none } }
+
+/* phone only: card swap instead of the three previews */
+.swap { display: none }
+@media (max-width: 760px) {
+    .stage { display: none }
+    .swap { display: block; position: relative; height: 98vw; margin: 2rem 0 }
+    .swap-card { position: absolute; top: 24vw; left: 8vw; width: 72vw; display: block; overflow: hidden; border-radius: 16px; background: #fff; border: 1px solid rgb(10 20 51 / .08); box-shadow: 0 24px 45px -18px rgb(16 40 120 / .4); touch-action: pan-y; user-select: none; -webkit-user-drag: none;
+        transform: translate(calc(var(--i) * 6vw), calc(var(--i) * -9vw)) scale(calc(1 - var(--i) * .07)) skewY(6deg); z-index: calc(3 - var(--i)); filter: brightness(calc(1 - var(--i) * .08));
+        transition: transform .7s cubic-bezier(.3, 1.35, .5, 1), filter .5s }
+    .swap-card i { display: block; height: 1.4rem; background: var(--mist) }
+    .swap-card img { display: block; width: 100%; height: auto; pointer-events: none }
+    .swap-name { position: absolute; bottom: 0; left: 0; right: 0; text-align: center; font-weight: 700; font-size: 1.15rem }
+}
+@media (prefers-reduced-motion: reduce) { .swap-card { transition: none } }

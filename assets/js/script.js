@@ -123,3 +123,71 @@ addEventListener('DOMContentLoaded', () => {
     addEventListener('keydown', e => { if (e.key === 'Escape') close() });
     addEventListener('click', e => { if (!e.target.closest('.certs, .badges button')) close() });
 });
+
+// phone only: swipe or wait to send the front website card to the back
+addEventListener('DOMContentLoaded', () => {
+    const box = document.querySelector('.swap');
+    if (!box) return;
+    let order = [...box.querySelectorAll('.swap-card')], timer, start = null, moved = false, busy = false, seen = false;
+    const name = box.querySelector('.swap-name');
+    const phone = matchMedia('(max-width:760px)'), still = matchMedia('(prefers-reduced-motion:reduce)');
+    const paint = () => {
+        order.forEach((c, i) => c.style.setProperty('--i', i));
+        name.textContent = order[0].dataset.name;
+    };
+    const play = () => {
+        clearTimeout(timer);
+        if (seen && phone.matches && !still.matches && !document.hidden) timer = setTimeout(next, 4000);
+    };
+    const next = async () => {
+        if (busy) return;
+        busy = true;
+        const front = order[0];
+        if (!still.matches) {
+            const drop = front.animate({ transform: 'translate(0, 55vw) skewY(6deg)', opacity: 0 }, { duration: 320, easing: 'ease-in', fill: 'forwards' });
+            await drop.finished;
+            drop.cancel();
+        }
+        front.style.transform = '';
+        order.push(order.shift());
+        paint();
+        busy = false;
+        play();
+    };
+    box.addEventListener('pointerdown', e => {
+        moved = false;
+        if (e.target.closest('.swap-card') !== order[0]) return;
+        start = e.clientX;
+        clearTimeout(timer);
+    });
+    addEventListener('pointermove', e => {
+        if (start === null) return;
+        const dx = e.clientX - start;
+        if (Math.abs(dx) > 8) moved = true;
+        order[0].style.transform = `translateX(${dx}px) rotate(${dx / 25}deg) skewY(6deg)`;
+    });
+    const end = e => {
+        if (start === null) return;
+        const far = e.type === 'pointerup' && Math.abs(e.clientX - start) > 60;
+        start = null;
+        if (far) next();
+        else { order[0].style.transform = ''; play() }
+    };
+    addEventListener('pointerup', end);
+    addEventListener('pointercancel', end);
+    box.addEventListener('click', e => {
+        const card = e.target.closest('.swap-card');
+        if (!card) return;
+        // a swipe must not open the site; tapping a back card brings it forward
+        if (moved) return e.preventDefault();
+        if (card !== order[0]) {
+            e.preventDefault();
+            while (order[0] !== card) order.push(order.shift());
+            paint();
+            play();
+        }
+    });
+    new IntersectionObserver(es => { seen = es[0].isIntersecting; play() }).observe(box);
+    document.addEventListener('visibilitychange', play);
+    paint();
+});
