@@ -24,15 +24,48 @@ addEventListener('DOMContentLoaded', () => {
     s.addEventListener('pointerleave', () => { mx = my = 0; ask() }); draw()
 });
 
-// the K's leg grows into the credential ribbon as you scroll
+// hero: text lifts away while the badges grow into its place
 addEventListener('DOMContentLoaded', () => {
-    const r = document.querySelector('.ribbon');
-    if (!r || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-    const grow = () => {
-        const b = r.getBoundingClientRect();
-        r.closest('.creds').style.setProperty('--p', Math.min(1, Math.max(0, (innerHeight * .85 - b.top) / b.height)).toFixed(3));
+    const pin = document.querySelector('.hero.pin'), area = pin.querySelector('.area'),
+        words = pin.querySelector('.words'), badges = pin.querySelector('.badges');
+    const still = matchMedia('(prefers-reduced-motion:reduce)');
+    const ease = t => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t) };
+    const move = () => {
+        if (still.matches) { words.style.cssText = badges.style.cssText = ''; return }
+        const r = pin.getBoundingClientRect(), p = -r.top / (r.height - innerHeight);
+        const out = ease((p - .05) / .4), grow = ease((p - .1) / .65);
+        words.style.transform = `translateY(${-out * 110}%) scale(${1 - out * .08})`;
+        words.style.opacity = 1 - out;
+        const h = badges.offsetHeight,
+            from = Math.max(0, Math.min(words.offsetHeight, area.clientHeight - h * .4)),
+            to = Math.max(0, (area.clientHeight - h) * .3);
+        badges.style.transform = `translateY(${from + (to - from) * grow}px) scale(${.35 + .65 * grow})`;
     };
-    addEventListener('scroll', grow, { passive: true });
-    addEventListener('resize', grow);
-    grow();
+    addEventListener('scroll', move, { passive: true });
+    addEventListener('resize', move);
+    addEventListener('load', move);
+    move();
+});
+
+// course belt: fill the screen, then add a twin so the loop has no jump
+addEventListener('load', () => {
+    let width = 0;
+    const build = () => {
+        if (innerWidth === width) return;
+        width = innerWidth;
+        document.querySelectorAll('.courses > div').forEach(track => {
+            const list = track.firstElementChild;
+            list.base ??= [...list.children];
+            list.replaceChildren(...list.base);
+            list.nextElementSibling?.remove();
+            const n = Math.max(1, Math.ceil(innerWidth / list.scrollWidth));
+            for (let i = 1; i < n; i++) list.base.forEach(li => list.append(li.cloneNode(true)));
+            const twin = list.cloneNode(true);
+            twin.setAttribute('aria-hidden', 'true');
+            track.append(twin);
+            track.style.setProperty('--d', list.scrollWidth / 50 + 's');
+        });
+    };
+    build();
+    addEventListener('resize', build);
 });
