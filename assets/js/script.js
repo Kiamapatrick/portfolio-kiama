@@ -39,6 +39,7 @@ addEventListener('DOMContentLoaded', () => {
         const h = badges.offsetHeight,
             from = Math.max(0, Math.min(words.offsetHeight, area.clientHeight - h * .4)),
             to = Math.max(0, (area.clientHeight - h) * .3);
+        badges.style.setProperty('--g', grow);
         badges.style.transform = `translateY(${from + (to - from) * grow}px) scale(${.35 + .65 * grow})`;
     };
     addEventListener('scroll', move, { passive: true });
