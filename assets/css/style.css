@@ -678,3 +678,16 @@ h1 span:nth-child(3) b {
     .courses ul { flex-wrap: wrap; justify-content: center }
     .courses ul[aria-hidden] { display: none }
 }
+
+/* mobile */
+nav a { display: inline-flex; align-items: center; min-height: 44px }
+@media (max-width: 600px) {
+    .hero.pin { height: 220vh }
+    .badges { flex-wrap: wrap; gap: 1rem }
+    .badges img { width: min(40vw, 20vh) }
+    .stick { padding-top: 2vh }
+}
+@media (max-height: 500px) {
+    .hero.pin, .stick { height: auto }
+    .stick, .words, .badges { position: static }
+}

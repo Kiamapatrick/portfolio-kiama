@@ -28,7 +28,7 @@ addEventListener('DOMContentLoaded', () => {
 addEventListener('DOMContentLoaded', () => {
     const pin = document.querySelector('.hero.pin'), area = pin.querySelector('.area'),
         words = pin.querySelector('.words'), badges = pin.querySelector('.badges');
-    const still = matchMedia('(prefers-reduced-motion:reduce)');
+    const still = matchMedia('(prefers-reduced-motion:reduce), (max-height:500px)');
     const ease = t => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t) };
     const move = () => {
         if (still.matches) { words.style.cssText = badges.style.cssText = ''; return }
